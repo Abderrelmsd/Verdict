@@ -1,0 +1,209 @@
+// Validating benchmarks:
+// ***** BenchmarkRunner: Start   *****
+// ***** Found 2 benchmark(s) in total *****
+// ***** Building 1 exe(s) in Parallel: Start   *****
+Unable to find .sln or .csproj file. Will use current directory /Users/abderrelmsd/Dev/Packages/Verdict to search for project file. If you don't use .sln file on purpose it should not be a problem.
+// start dotnet  restore --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true /p:ArtifactsPath="/Users/abderrelmsd/Dev/Packages/Verdict/bench/bin/Release/net10.0/Verdict.Benchmarks-ShortRun-1/" /p:OutDir="/Users/abderrelmsd/Dev/Packages/Verdict/bench/bin/Release/net10.0/Verdict.Benchmarks-ShortRun-1/bin/Release/net10.0/" /p:OutputPath="/Users/abderrelmsd/Dev/Packages/Verdict/bench/bin/Release/net10.0/Verdict.Benchmarks-ShortRun-1/bin/Release/net10.0/" /p:PublishDir="/Users/abderrelmsd/Dev/Packages/Verdict/bench/bin/Release/net10.0/Verdict.Benchmarks-ShortRun-1/publish/" in /Users/abderrelmsd/Dev/Packages/Verdict/bench/bin/Release/net10.0/Verdict.Benchmarks-ShortRun-1
+// command took 0.95 sec and exited with 0
+// start dotnet  build -c Release --no-restore --nodeReuse:false /p:UseSharedCompilation=false /p:Deterministic=true /p:Optimize=true /p:ArtifactsPath="/Users/abderrelmsd/Dev/Packages/Verdict/bench/bin/Release/net10.0/Verdict.Benchmarks-ShortRun-1/" /p:OutDir="/Users/abderrelmsd/Dev/Packages/Verdict/bench/bin/Release/net10.0/Verdict.Benchmarks-ShortRun-1/bin/Release/net10.0/" /p:OutputPath="/Users/abderrelmsd/Dev/Packages/Verdict/bench/bin/Release/net10.0/Verdict.Benchmarks-ShortRun-1/bin/Release/net10.0/" /p:PublishDir="/Users/abderrelmsd/Dev/Packages/Verdict/bench/bin/Release/net10.0/Verdict.Benchmarks-ShortRun-1/publish/" --output "/Users/abderrelmsd/Dev/Packages/Verdict/bench/bin/Release/net10.0/Verdict.Benchmarks-ShortRun-1/bin/Release/net10.0/" in /Users/abderrelmsd/Dev/Packages/Verdict/bench/bin/Release/net10.0/Verdict.Benchmarks-ShortRun-1
+// command took 5.12 sec and exited with 0
+// ***** Done, took 00:00:06 (6.13 sec)   *****
+// Found 2 benchmarks:
+//   WorstCaseTenantRules.Evaluate_warm: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+//   WorstCaseTenantRules.Compile_cold: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+
+// **************************
+// Benchmark: WorstCaseTenantRules.Evaluate_warm: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Verdict.Benchmarks-ShortRun-1.dll --anonymousPipes 129 130 --benchmarkName WorstCaseTenantRules.Evaluate_warm --job ShortRun --benchmarkId 0 in /Users/abderrelmsd/Dev/Packages/Verdict/bench/bin/Release/net10.0/Verdict.Benchmarks-ShortRun-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.13 (10.0.13, 10.0.1326.50504), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+
+OverheadJitting  1: 1 op, 153625.00 ns, 153.6250 us/op
+WorkloadJitting  1: 1 op, 9781916.00 ns, 9.7819 ms/op
+
+OverheadJitting  2: 16 op, 492917.00 ns, 30.8073 us/op
+WorkloadJitting  2: 16 op, 148638250.00 ns, 9.2899 ms/op
+
+WorkloadPilot    1: 16 op, 138248542.00 ns, 8.6405 ms/op
+WorkloadPilot    2: 32 op, 224653417.00 ns, 7.0204 ms/op
+WorkloadPilot    3: 64 op, 80848833.00 ns, 1.2633 ms/op
+WorkloadPilot    4: 128 op, 162330375.00 ns, 1.2682 ms/op
+WorkloadPilot    5: 256 op, 308449333.00 ns, 1.2049 ms/op
+WorkloadPilot    6: 512 op, 473170750.00 ns, 924.1616 us/op
+WorkloadPilot    7: 1024 op, 926660375.00 ns, 904.9418 us/op
+
+OverheadWarmup   1: 1024 op, 7667.00 ns, 7.4873 ns/op
+OverheadWarmup   2: 1024 op, 3791.00 ns, 3.7021 ns/op
+OverheadWarmup   3: 1024 op, 4417.00 ns, 4.3135 ns/op
+OverheadWarmup   4: 1024 op, 4291.00 ns, 4.1904 ns/op
+OverheadWarmup   5: 1024 op, 3917.00 ns, 3.8252 ns/op
+OverheadWarmup   6: 1024 op, 4291.00 ns, 4.1904 ns/op
+OverheadWarmup   7: 1024 op, 3875.00 ns, 3.7842 ns/op
+
+OverheadActual   1: 1024 op, 4250.00 ns, 4.1504 ns/op
+OverheadActual   2: 1024 op, 3917.00 ns, 3.8252 ns/op
+OverheadActual   3: 1024 op, 4000.00 ns, 3.9063 ns/op
+OverheadActual   4: 1024 op, 4333.00 ns, 4.2314 ns/op
+OverheadActual   5: 1024 op, 4708.00 ns, 4.5977 ns/op
+OverheadActual   6: 1024 op, 4292.00 ns, 4.1914 ns/op
+OverheadActual   7: 1024 op, 4292.00 ns, 4.1914 ns/op
+OverheadActual   8: 1024 op, 4416.00 ns, 4.3125 ns/op
+OverheadActual   9: 1024 op, 4041.00 ns, 3.9463 ns/op
+OverheadActual  10: 1024 op, 3791.00 ns, 3.7021 ns/op
+OverheadActual  11: 1024 op, 4292.00 ns, 4.1914 ns/op
+OverheadActual  12: 1024 op, 3834.00 ns, 3.7441 ns/op
+OverheadActual  13: 1024 op, 3917.00 ns, 3.8252 ns/op
+OverheadActual  14: 1024 op, 4500.00 ns, 4.3945 ns/op
+OverheadActual  15: 1024 op, 4208.00 ns, 4.1094 ns/op
+OverheadActual  16: 1024 op, 3583.00 ns, 3.4990 ns/op
+OverheadActual  17: 1024 op, 4333.00 ns, 4.2314 ns/op
+OverheadActual  18: 1024 op, 4042.00 ns, 3.9473 ns/op
+OverheadActual  19: 1024 op, 4292.00 ns, 4.1914 ns/op
+OverheadActual  20: 1024 op, 3833.00 ns, 3.7432 ns/op
+
+WorkloadWarmup   1: 1024 op, 933454166.00 ns, 911.5763 us/op
+WorkloadWarmup   2: 1024 op, 925192750.00 ns, 903.5085 us/op
+WorkloadWarmup   3: 1024 op, 927418042.00 ns, 905.6817 us/op
+
+// BeforeActualRun
+WorkloadActual   1: 1024 op, 936803500.00 ns, 914.8472 us/op
+WorkloadActual   2: 1024 op, 926778792.00 ns, 905.0574 us/op
+WorkloadActual   3: 1024 op, 926515208.00 ns, 904.8000 us/op
+
+// AfterActualRun
+WorkloadResult   1: 1024 op, 936799271.00 ns, 914.8430 us/op
+WorkloadResult   2: 1024 op, 926774563.00 ns, 905.0533 us/op
+WorkloadResult   3: 1024 op, 926510979.00 ns, 904.7959 us/op
+// GC:  56 17 0 470560336 1024
+// Threading:  1025 0 1024
+
+// AfterAll
+// Benchmark Process 23750 has exited with code 0.
+
+Mean = 908.231 μs, StdErr = 3.307 μs (0.36%), N = 3, StdDev = 5.728 μs
+Min = 904.796 μs, Q1 = 904.925 μs, Median = 905.053 μs, Q3 = 909.948 μs, Max = 914.843 μs
+IQR = 5.024 μs, LowerFence = 897.389 μs, UpperFence = 917.484 μs
+ConfidenceInterval = [803.733 μs; 1,012.728 μs] (CI 99.9%), Margin = 104.498 μs (11.51% of Mean)
+Skewness = 0.38, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 1 (50,0%) benchmark(s) to run. Estimated finish 2026-10-23 17:45 (0h 0m from now) **
+// **************************
+// Benchmark: WorstCaseTenantRules.Compile_cold: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+// *** Execute ***
+// Launch: 1 / 1
+// Execute: dotnet Verdict.Benchmarks-ShortRun-1.dll --anonymousPipes 129 130 --benchmarkName WorstCaseTenantRules.Compile_cold --job ShortRun --benchmarkId 1 in /Users/abderrelmsd/Dev/Packages/Verdict/bench/bin/Release/net10.0/Verdict.Benchmarks-ShortRun-1/bin/Release/net10.0
+// Failed to set up high priority (Permission denied). In order to run benchmarks with high priority, make sure you have the right permissions.
+// BeforeAnythingElse
+
+// Benchmark Process Environment Information:
+// BenchmarkDotNet v0.15.8
+// Runtime=.NET 10.0.13 (10.0.13, 10.0.1326.50504), Arm64 RyuJIT armv8.0-a
+// GC=Concurrent Workstation
+// HardwareIntrinsics=ArmBase+AdvSimd,AES,CRC32,DP,RDM,SHA1,SHA256 VectorSize=128
+// Job: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+
+OverheadJitting  1: 1 op, 137542.00 ns, 137.5420 us/op
+WorkloadJitting  1: 1 op, 1051116334.00 ns, 1.0511 s/op
+
+OverheadJitting  2: 1 op, 417.00 ns, 417.0000 ns/op
+WorkloadJitting  2: 1 op, 1018990334.00 ns, 1.0190 s/op
+
+WorkloadWarmup   1: 1 op, 1016469333.00 ns, 1.0165 s/op
+WorkloadWarmup   2: 1 op, 1013267583.00 ns, 1.0133 s/op
+WorkloadWarmup   3: 1 op, 1022849125.00 ns, 1.0228 s/op
+
+// BeforeActualRun
+WorkloadActual   1: 1 op, 1010299666.00 ns, 1.0103 s/op
+WorkloadActual   2: 1 op, 1013434917.00 ns, 1.0134 s/op
+WorkloadActual   3: 1 op, 1028066500.00 ns, 1.0281 s/op
+
+// AfterActualRun
+WorkloadResult   1: 1 op, 1010299666.00 ns, 1.0103 s/op
+WorkloadResult   2: 1 op, 1013434917.00 ns, 1.0134 s/op
+WorkloadResult   3: 1 op, 1028066500.00 ns, 1.0281 s/op
+// GC:  9 3 0 82992208 1
+// Threading:  0 0 1
+
+// AfterAll
+// Benchmark Process 23765 has exited with code 0.
+
+Mean = 1.017 s, StdErr = 0.005 s (0.54%), N = 3, StdDev = 0.009 s
+Min = 1.010 s, Q1 = 1.012 s, Median = 1.013 s, Q3 = 1.021 s, Max = 1.028 s
+IQR = 0.009 s, LowerFence = 0.999 s, UpperFence = 1.034 s
+ConfidenceInterval = [0.844 s; 1.190 s] (CI 99.9%), Margin = 0.173 s (17.01% of Mean)
+Skewness = 0.34, Kurtosis = 0.67, MValue = 2
+
+// ** Remained 0 (0,0%) benchmark(s) to run. Estimated finish 2026-10-23 17:45 (0h 0m from now) **
+// ***** BenchmarkRunner: Finish  *****
+
+// * Export *
+  BenchmarkDotNet.Artifacts/results/WorstCaseTenantRules-report.csv
+  BenchmarkDotNet.Artifacts/results/WorstCaseTenantRules-report-github.md
+  BenchmarkDotNet.Artifacts/results/WorstCaseTenantRules-report.html
+
+// * Detailed results *
+WorstCaseTenantRules.Evaluate_warm: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+Runtime = .NET 10.0.13 (10.0.13, 10.0.1326.50504), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 908.231 μs, StdErr = 3.307 μs (0.36%), N = 3, StdDev = 5.728 μs
+Min = 904.796 μs, Q1 = 904.925 μs, Median = 905.053 μs, Q3 = 909.948 μs, Max = 914.843 μs
+IQR = 5.024 μs, LowerFence = 897.389 μs, UpperFence = 917.484 μs
+ConfidenceInterval = [803.733 μs; 1,012.728 μs] (CI 99.9%), Margin = 104.498 μs (11.51% of Mean)
+Skewness = 0.38, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[904.607 μs ; 915.032 μs) | @@@
+---------------------------------------------------
+
+WorstCaseTenantRules.Compile_cold: ShortRun(IterationCount=3, LaunchCount=1, WarmupCount=3)
+Runtime = .NET 10.0.13 (10.0.13, 10.0.1326.50504), Arm64 RyuJIT armv8.0-a; GC = Concurrent Workstation
+Mean = 1.017 s, StdErr = 0.005 s (0.54%), N = 3, StdDev = 0.009 s
+Min = 1.010 s, Q1 = 1.012 s, Median = 1.013 s, Q3 = 1.021 s, Max = 1.028 s
+IQR = 0.009 s, LowerFence = 0.999 s, UpperFence = 1.034 s
+ConfidenceInterval = [0.844 s; 1.190 s] (CI 99.9%), Margin = 0.173 s (17.01% of Mean)
+Skewness = 0.34, Kurtosis = 0.67, MValue = 2
+-------------------- Histogram --------------------
+[1.002 s ; 1.037 s) | @@@
+---------------------------------------------------
+
+// * Summary *
+
+BenchmarkDotNet v0.15.8, macOS 27.0.1 (26A434) [Darwin 27.0.0]
+Apple M4, 1 CPU, 10 logical and 10 physical cores
+.NET SDK 10.0.402
+  [Host]   : .NET 10.0.13 (10.0.13, 10.0.1326.50504), Arm64 RyuJIT armv8.0-a
+  ShortRun : .NET 10.0.13 (10.0.13, 10.0.1326.50504), Arm64 RyuJIT armv8.0-a
+
+Job=ShortRun  IterationCount=3  LaunchCount=1  
+WarmupCount=3  
+
+| Method        | Mean           | Error        | StdDev      | Gen0      | Gen1      | Allocated   |
+|-------------- |---------------:|-------------:|------------:|----------:|----------:|------------:|
+| Evaluate_warm |       908.2 μs |     104.5 μs |     5.73 μs |   54.6875 |   16.6016 |   448.76 KB |
+| Compile_cold  | 1,017,267.0 μs | 173,006.8 μs | 9,483.09 μs | 9000.0000 | 3000.0000 | 81047.08 KB |
+
+// * Legends *
+  Mean      : Arithmetic mean of all measurements
+  Error     : Half of 99.9% confidence interval
+  StdDev    : Standard deviation of all measurements
+  Gen0      : GC Generation 0 collects per 1000 operations
+  Gen1      : GC Generation 1 collects per 1000 operations
+  Allocated : Allocated memory per single operation (managed only, inclusive, 1KB = 1024B)
+  1 μs      : 1 Microsecond (0.000001 sec)
+
+// * Diagnostic Output - MemoryDiagnoser *
+
+
+// ***** BenchmarkRunner: End *****
+Run time: 00:00:27 (27.27 sec), executed benchmarks: 2
+
+Global total time: 00:00:33 (33.79 sec), executed benchmarks: 2
+// * Artifacts cleanup *
+Artifacts cleanup is finished

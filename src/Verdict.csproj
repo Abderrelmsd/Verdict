@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RepositoryUrl>https://github.com/Abderrelmsd/Verdict</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/Abderrelmsd/Verdict</PackageProjectUrl>
+    <PackageId>Verdict</PackageId>
+    <Description>Rules as data on Microsoft RulesEngine: domains with fact and output schemas, versioned rule sets with effective dates and lookup tables, tests and approvals, tenant overrides by rule, resolution, explain traces, reproducibility snapshots, signed packs, a bounded compiled cache and guards for tenant rules.</Description>
+    <RootNamespace>Verdict</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="RulesEngine" Version="6.0.1" />
+    <PackageReference Include="Cipher" Version="0.2.0" />
+    <PackageReference Include="Npgsql" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Memory" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.12" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Verdict.Tests" />
+    <InternalsVisibleTo Include="Verdict.Benchmarks" />
+  </ItemGroup>
+</Project>

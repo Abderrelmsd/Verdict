@@ -4,6 +4,7 @@
     <PackageProjectUrl>https://github.com/Abderrelmsd/Verdict</PackageProjectUrl>
     <PackageId>Verdict</PackageId>
     <Description>Rules as data on Microsoft RulesEngine: domains with fact and output schemas, versioned rule sets with effective dates and lookup tables, tests and approvals, tenant overrides by rule, resolution, explain traces, reproducibility snapshots, signed packs, a bounded compiled cache and guards for tenant rules.</Description>
+    <PackageTags>dotnet;csharp;rules-engine;business-rules;decision-tables;multi-tenant</PackageTags>
     <RootNamespace>Verdict</RootNamespace>
   </PropertyGroup>
   <ItemGroup>

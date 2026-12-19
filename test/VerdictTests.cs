@@ -271,4 +271,14 @@ public sealed class VerdictTests
         Assert.Empty(diff.Changed);
         Assert.True(diff.OtherwiseChanged);
     }
+
+    [Fact]
+    public async Task A_rule_set_of_only_an_otherwise_gives_its_outputs()
+    {
+        var p = Build();
+        await ActivePackAsync(p, new RuleSetDefinition([]) { Otherwise = new Dictionary<string, string> { ["rate"] = "22", ["code"] = "S" } });
+        var result = await Ask(p, Sale("anything"));
+        Assert.Equal(("22", ""), (result.Output("rate"), result.Matches.Single().Rule));
+        Assert.Empty(result.RulesFired);
+    }
 }

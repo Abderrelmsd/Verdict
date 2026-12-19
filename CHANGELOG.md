@@ -6,6 +6,7 @@ All notable changes to Verdict are recorded here. The format follows [Keep a Cha
 
 ### Changed
 
+- Now includes the work from the feature branches (`feature/otherwise-only`); the package version is 0.1.1. Earlier history lives on those branches.
 - NuGet package ID is now `Abderrelmsd.Verdict` (the `Abderrelmsd.` prefix avoids clashes on nuget.org). Namespaces and assembly names are unchanged. Packages come from nuget.org, so the GitHub Packages feed and its sign-in are gone from `nuget.config` and CI.
 
 ### Added

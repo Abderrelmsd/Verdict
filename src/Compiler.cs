@@ -24,7 +24,7 @@ internal sealed class CompiledRuleSet
     };
 
     private readonly VerdictDomain _domain;
-    private readonly RE _engine;
+    private readonly RE? _engine;
     private readonly Tables _tables;
     private readonly IReadOnlyList<RuleDefinition> _rules;
     private readonly Dictionary<(string Rule, string Output), Func<object[], object>> _computed = [];
@@ -50,7 +50,8 @@ internal sealed class CompiledRuleSet
                 RuleExpressionType = RuleExpressionType.LambdaExpression,
             }).ToList(),
         };
-        _engine = new RE([workflow], Settings);
+        // RulesEngine refuses a workflow without rules; a rule set of only an otherwise needs no engine.
+        _engine = workflow.Rules.Any() ? new RE([workflow], Settings) : null;
     }
 
     /// <summary>Compiles, or lists everything wrong: unknown facts and outputs, bad literals, expressions that do not parse, guards.</summary>
@@ -135,7 +136,15 @@ internal sealed class CompiledRuleSet
     public async Task<(IReadOnlyList<RuleMatch> Matches, IReadOnlyList<RuleTrace> Trace)> EvaluateAsync(IReadOnlyDictionary<string, object?> facts, DateOnly date, CancellationToken cancellationToken)
     {
         var parameters = Parameters(facts, date);
-        var run = Task.Run(async () => await _engine.ExecuteAllRulesAsync(Workflow, parameters), cancellationToken);
+        if (_engine is null)
+        {
+            var nothing = new List<RuleMatch>();
+            if (_otherwise is not null) nothing.Add(new RuleMatch("", Outputs("", _otherwise, parameters.Select(p => p.Value).ToArray())));
+            return (nothing, []);
+        }
+
+        var engine = _engine;
+        var run = Task.Run(async () => await engine.ExecuteAllRulesAsync(Workflow, parameters), cancellationToken);
         List<RuleResultTree> results;
         try { results = _timeout is { } t ? await run.WaitAsync(t, cancellationToken) : await run.WaitAsync(cancellationToken); }
         catch (TimeoutException) { throw new VerdictException($"The rules took longer than {_timeout!.Value.TotalMilliseconds} ms."); }

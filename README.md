@@ -5,7 +5,7 @@ Rules as data, on Microsoft RulesEngine.
 ## Install
 
 ```bash
-dotnet add package abderrelmsd.Verdict
+dotnet add package Abderrelmsd.Verdict
 ```
 
 Requires .NET 10.

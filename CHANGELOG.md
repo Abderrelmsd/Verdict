@@ -6,6 +6,7 @@ All notable changes to Verdict are recorded here. The format follows [Keep a Cha
 
 ### Changed
 
+- Depends on `Abderrelmsd.Cipher` 0.4.0; the package version is 0.2.1.
 - Requires .NET 11 (was .NET 10), with the newest stable libraries; the package version is 0.2.0.
 - `double` and `float` values keep the number a person means (19.99 stays 19.99): .NET 11 converts them to `decimal` with all their binary digits, so they are now read through their text.
 - Now includes the work from the feature branches (`feature/otherwise-only`); the package version is 0.1.1. Earlier history lives on those branches.

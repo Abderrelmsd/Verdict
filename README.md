@@ -8,7 +8,7 @@ Rules as data, on Microsoft RulesEngine.
 dotnet add package Abderrelmsd.Verdict
 ```
 
-Requires .NET 10.
+Requires .NET 11.
 
 ## Quick start
 

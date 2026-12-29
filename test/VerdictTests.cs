@@ -39,6 +39,27 @@ public sealed class VerdictTests
     }
 
     [Fact]
+    public async Task Floating_point_facts_keep_the_number_a_person_means()
+    {
+        var p = Build();
+        await ActivePackAsync(p, new RuleSetDefinition(
+        [
+            new RuleDefinition("exact", new Dictionary<string, string> { ["rate"] = "=amount * 0.1", ["code"] = "X" }) { When = new Dictionary<string, string> { ["amount"] = "19.99" } },
+        ])
+        {
+            Otherwise = new Dictionary<string, string> { ["rate"] = "22" },
+        });
+        foreach (var amount in new object[] { 19.99, 19.99f, 19.99m, "19.99" })
+        {
+            var facts = Sale();
+            facts["amount"] = amount;
+            Assert.Equal(("X", "1.999"), ((await Ask(p, facts)).Output("code"), (await Ask(p, facts)).Output("rate")));
+        }
+
+        Assert.Equal(("0.1", "0.3", "0.1"), (CompiledRuleSet.Text(0.1), CompiledRuleSet.Text(0.1 + 0.2), CompiledRuleSet.Text(0.1f)));
+    }
+
+    [Fact]
     public async Task Facts_are_checked_against_the_domain()
     {
         var p = Build();

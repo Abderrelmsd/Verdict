@@ -235,7 +235,7 @@ internal sealed class CompiledRuleSet
                 typed[f.Name] = f.Type switch
                 {
                     FactType.Text => value as string ?? Convert.ToString(value, CultureInfo.InvariantCulture),
-                    FactType.Number => value is string s ? decimal.Parse(s, NumberStyles.Number, CultureInfo.InvariantCulture) : Convert.ToDecimal(value, CultureInfo.InvariantCulture),
+                    FactType.Number => value is string s ? decimal.Parse(s, NumberStyles.Number, CultureInfo.InvariantCulture) : Decimals.From(value),
                     FactType.Date => value switch
                     {
                         DateOnly d => d.ToDateTime(TimeOnly.MinValue),
@@ -306,7 +306,7 @@ internal sealed class CompiledRuleSet
     {
         null => null,
         decimal d => d.ToString(CultureInfo.InvariantCulture),
-        double d => ((decimal)d).ToString(CultureInfo.InvariantCulture),
+        double or float => Decimals.From(value).ToString(CultureInfo.InvariantCulture),
         DateTime dt => dt.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
         bool b => b ? "true" : "false",
         IFormattable f => f.ToString(null, CultureInfo.InvariantCulture),
